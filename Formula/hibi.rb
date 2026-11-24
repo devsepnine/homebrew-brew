@@ -1,21 +1,31 @@
 class Hibi < Formula
-  desc "TUI installer for Claude Code and Codex CLI configurations"
+  desc "Graphical and terminal installer for Claude Code and Codex CLI configurations"
   homepage "https://github.com/devsepnine/hibi_ai"
-  version "1.25.0"
+  version "2.0.0"
   license "MIT"
 
   on_macos do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v1.25.0/hibi-ai-1.25.0-macos.tar.gz"
-    sha256 "ed824d9e100f5c7f8b5ebbe207eeda8da625c6ca7fe9f8bcb85ff66a6bdaa018"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.0.0/hibi-ai-2.0.0-macos.tar.gz"
+    sha256 "971967977f01098c264488bfd976113dfb945c8e6525e4ce8c0f225aee2c5573"
   end
 
   on_linux do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v1.25.0/hibi-ai-1.25.0-linux.tar.gz"
-    sha256 "2b3045159d0034da81de519a8634e5740e25274e9af1bb0908866c0be165f802"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.0.0/hibi-ai-2.0.0-linux.tar.gz"
+    sha256 "1574206ad42b2e907c2c5109d24c77e432f48e02d8d973b0e98afbab9ed1d72c"
+
+    depends_on "patchelf" => :build
+    depends_on "libx11"
+    depends_on "libxcursor"
+    depends_on "libxi"
+    depends_on "libxkbcommon"
+    depends_on "libxrandr"
+    depends_on "wayland"
   end
 
   def install
     bin.install "hibi"
+    # The prebuilt GUI loads the display libraries at runtime from the brew prefix.
+    system "patchelf", "--add-rpath", HOMEBREW_PREFIX/"lib", bin/"hibi" if OS.linux?
 
     share_dir = share/"hibi"
     %w[agents commands contexts hooks mcps output-styles plugins rules skills statusline].each do |d|
@@ -28,7 +38,7 @@ class Hibi < Formula
   end
 
   test do
-    # Test that binary runs
-    assert_match "hibi", shell_output("#{bin}/hibi --help")
+    assert_match "hibi v#{version} ", shell_output("#{bin}/hibi --version")
+    assert_path_exists share/"hibi/skills/technical-writing/SKILL.md"
   end
 end

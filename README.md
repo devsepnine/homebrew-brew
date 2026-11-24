@@ -14,15 +14,14 @@ brew install devsepnine/brew/<formula>
 
 ### hibi
 
-TUI installer for Claude Code and Codex CLI configurations.
+Graphical and terminal installer for Claude Code and Codex CLI configurations.
 
 ```bash
 brew install devsepnine/brew/hibi
 ```
 
 **Features:**
-- Interactive TUI for configuration management
-- Cross-platform support (macOS, Linux, Windows)
+- Desktop and terminal interfaces on macOS and Linux
 - Component-based installation
 - Automatic MCP server detection
 
@@ -35,6 +34,8 @@ After installation, run:
 ```bash
 hibi
 ```
+
+For the terminal interface, run `hibi --tui`.
 
 ## Development
 
