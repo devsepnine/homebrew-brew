@@ -1,17 +1,17 @@
 class Hibi < Formula
   desc "Graphical and terminal installer for Claude Code and Codex CLI configurations"
   homepage "https://github.com/devsepnine/hibi_ai"
-  version "2.3.0"
+  version "2.4.1"
   license "MIT"
 
   on_macos do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.3.0/hibi-ai-2.3.0-macos.tar.gz"
-    sha256 "7714793893b32a8f393dbcfce96c7a64eca11e96d1861ef8a6a88e921dbd3609"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.4.1/hibi-ai-2.4.1-macos.tar.gz"
+    sha256 "b7c2180821e4345da777fef90a53235c89775d393283739aca63d000fe005c59"
   end
 
   on_linux do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.3.0/hibi-ai-2.3.0-linux.tar.gz"
-    sha256 "e4d02c19a9d85eb430d6cf5a361efaacdf8e70c567885e7f07d4858d414926de"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.4.1/hibi-ai-2.4.1-linux.tar.gz"
+    sha256 "e603b02236329f59e1c035f68c1fd1a40b523a7ac60a0ec1be3bb4a224510851"
 
     depends_on "patchelf" => :build
     depends_on "libx11"
