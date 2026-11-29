@@ -35,6 +35,8 @@ After installation, run:
 hibi
 ```
 
+After the first run, search for Hibi in macOS Applications or the Linux application menu. Homebrew upgrades keep the same launcher path and clean up the previous keg when Homebrew automatic cleanup is enabled.
+
 For the terminal interface, run `hibi --tui`.
 
 ## Development
