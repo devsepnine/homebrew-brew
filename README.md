@@ -12,6 +12,15 @@ brew install devsepnine/brew/<formula>
 
 ## Available Formulae
 
+### hibiscope
+
+[HibiScope](https://github.com/devsepnine/hibiscope) is a desktop HTTP and HTTPS debugging proxy for Apple Silicon and Intel Macs. This formula installs the standalone beta. Start it from Terminal.
+
+```bash
+brew install devsepnine/brew/hibiscope
+hibiscope
+```
+
 ### hibi
 
 Graphical and terminal installer for Claude Code and Codex CLI configurations.
