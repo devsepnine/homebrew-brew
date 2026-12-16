@@ -23,14 +23,14 @@ hibiscope
 
 ### hibi
 
-Graphical and terminal installer for Claude Code and Codex CLI configurations.
+Terminal installer for Claude Code and Codex CLI configurations.
 
 ```bash
 brew install devsepnine/brew/hibi
 ```
 
 **Features:**
-- Desktop and terminal interfaces on macOS and Linux
+- Launch from Spotlight on macOS or the application menu on Linux
 - Component-based installation
 - Automatic MCP server detection
 
@@ -45,8 +45,6 @@ hibi
 ```
 
 After the first run, search for Hibi in macOS Applications or the Linux application menu. Homebrew upgrades keep the same launcher path and clean up the previous keg when Homebrew automatic cleanup is enabled.
-
-For the terminal interface, run `hibi --tui`.
 
 ## Development
 

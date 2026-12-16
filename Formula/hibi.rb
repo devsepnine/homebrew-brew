@@ -1,31 +1,22 @@
 class Hibi < Formula
-  desc "Graphical and terminal installer for Claude Code and Codex CLI configurations"
+  desc "Terminal installer for Claude Code and Codex CLI configurations"
   homepage "https://github.com/devsepnine/hibi_ai"
-  version "2.5.7"
+  version "2.6.0"
   license "MIT"
 
   on_macos do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.5.7/hibi-ai-2.5.7-macos.tar.gz"
-    sha256 "6c45a0e397f4289effd1f3a4e9cf23e1ede9f50873cf0dee33cdc995b53763ab"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.0/hibi-ai-2.6.0-macos.tar.gz"
+    sha256 "c3a8ca9f2a2393e9bf90ee4a4d61bf853a93e042a3e95b5279e600e3929b9f76"
   end
 
   on_linux do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.5.7/hibi-ai-2.5.7-linux.tar.gz"
-    sha256 "54b72c13e40451c360d978f77d585d4e5cfaf919322bed0dc391ce675146d185"
-
-    depends_on "patchelf" => :build
-    depends_on "libx11"
-    depends_on "libxcursor"
-    depends_on "libxi"
-    depends_on "libxkbcommon"
-    depends_on "libxrandr"
-    depends_on "wayland"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.0/hibi-ai-2.6.0-linux.tar.gz"
+    sha256 "b9045f72831e55f96807a6fc54e6226714e872077465c193e6e00d9f40c4e87e"
   end
 
   def install
+    libexec.install "hibi"
     if OS.linux?
-      libexec.install "hibi"
-      system "patchelf", "--add-rpath", HOMEBREW_PREFIX/"lib", libexec/"hibi"
       (bin/"hibi").write <<~SH
         #!/bin/sh
         entry="${XDG_DATA_HOME:-$HOME/.local/share}/applications/hibi.desktop"
@@ -35,7 +26,6 @@ class Hibi < Formula
         exec #{(opt_libexec/"hibi").to_s.shellescape} "$@"
       SH
     else
-      libexec.install "hibi"
       (bin/"hibi").write <<~SH
         #!/bin/sh
         app="$HOME/Applications/Hibi.app"
@@ -50,7 +40,7 @@ class Hibi < Formula
     end
 
     share_dir = share/"hibi"
-    %w[agents commands contexts hooks mcps output-styles plugins rules skills statusline].each do |d|
+    %w[agents commands contexts mcps output-styles plugins rules skills statusline].each do |d|
       share_dir.install d if File.exist?(d)
     end
     share_dir.install "settings.json" if File.exist?("settings.json")
