@@ -1,9 +1,9 @@
 cask "hibiscope" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.0-beta.5"
-  sha256 arm:   "15ff4f57a9cd3f84c295da8e6a4c85dbf09564436fb4bcfe00535f977a7d188a",
-         intel: "3e4cde8b2f9cffb8660a08a3718719c89cd27a442faa09047e077fff340968ef"
+  version "0.1.0-beta.6"
+  sha256 arm:   "e41e1ee12e68e20ce6f3c19ed3b92d5949e2e6bee4ffbe3a90e1838ae17f3507",
+         intel: "c19dc97d7e1b211e619de250763e4f504579145cabce89b5362b6a4c5095c3b2"
 
   url "https://github.com/devsepnine/hibiscope/releases/download/v#{version}/HibiScope-#{arch}.pkg"
   name "HibiScope"
