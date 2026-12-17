@@ -1,17 +1,17 @@
 class Hibi < Formula
   desc "Terminal installer for Claude Code and Codex CLI configurations"
   homepage "https://github.com/devsepnine/hibi_ai"
-  version "2.6.0"
+  version "2.6.1"
   license "MIT"
 
   on_macos do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.0/hibi-ai-2.6.0-macos.tar.gz"
-    sha256 "c3a8ca9f2a2393e9bf90ee4a4d61bf853a93e042a3e95b5279e600e3929b9f76"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.1/hibi-ai-2.6.1-macos.tar.gz"
+    sha256 "b84ccea0d6aceec1373392068535fdec9bb571f5388c5d93300631eceaefc439"
   end
 
   on_linux do
-    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.0/hibi-ai-2.6.0-linux.tar.gz"
-    sha256 "b9045f72831e55f96807a6fc54e6226714e872077465c193e6e00d9f40c4e87e"
+    url "https://github.com/devsepnine/hibi_ai/releases/download/v2.6.1/hibi-ai-2.6.1-linux.tar.gz"
+    sha256 "5f2cb6250fce95cc86916175d156fb0ad0cf5c05566c7e846390d2a183d8ad58"
   end
 
   def install
